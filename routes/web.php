@@ -47,12 +47,19 @@ Route::post('question/store', [QuestionController::class, 'store'])
 Route::get('/question', [QuestionController::class, 'index'])
         ->name('question.index');
 
-Route::get('/dashboard', [DashboardController::class, 'index'])
-    ->name('dashboard');
+// Route yang dilindungi middleware checkislogin & checkrole
+Route::middleware(['checkislogin'])->group(function () {
+    Route::get('/dashboard', [DashboardController::class, 'index'])
+        ->name('dashboard');
 
-Route::resource('pelanggan', PelangganController::class);
+    Route::middleware(['checkrole:Super Admin'])->group(function () {
+        Route::resource('user', UserController::class);
+    });
 
-Route::resource('user', UserController::class);
+    Route::middleware(['checkrole:Super Admin,Mitra'])->group(function () {
+        Route::resource('pelanggan', PelangganController::class);
+    });
+});
 
 Route::get('/login', [AuthController::class, 'index'])->name('login');
 Route::post('/login', [AuthController::class, 'login'])->name('auth.login');
