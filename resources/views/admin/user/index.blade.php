@@ -25,6 +25,7 @@
                 <th class="border-gray-200">NAME</th>
                 <th class="border-gray-200">EMAIL</th>
                 <th class="border-gray-200">PASSWORD</th>
+                <th class="border-gray-200">ROLE</th>
                 <th class="border-gray-200">ACTION</th>
             </tr>
         </thead>
@@ -34,6 +35,7 @@
                 <td>{{ $user->name }}</td>
                 <td>{{ $user->email }}</td>
                 <td>{{ Str::limit($user->password, 30) }}</td>
+                <td>{{ $user->role }}</td>
                 <td>
                     <a href="{{ route('user.edit', $user->id) }}" class="btn btn-sm btn-primary">Edit</a>
                     <form action="{{ route('user.destroy', $user->id) }}" method="POST" class="d-inline">

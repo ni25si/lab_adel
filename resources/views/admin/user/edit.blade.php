@@ -79,6 +79,22 @@
                                     @enderror
                                 </div>
 
+                                {{-- Role --}}
+                                <div class="mb-3">
+                                    <label for="role" class="form-label">
+                                        Role
+                                    </label>
+                                    <select id="role" name="role" class="form-select" required>
+                                        <option value="">-- Pilih Role --</option>
+                                        <option value="Super Admin" {{ old('role', $user->role) == 'Super Admin' ? 'selected' : '' }}>Super Admin</option>
+                                        <option value="Pelanggan" {{ old('role', $user->role) == 'Pelanggan' ? 'selected' : '' }}>Pelanggan</option>
+                                        <option value="Mitra" {{ old('role', $user->role) == 'Mitra' ? 'selected' : '' }}>Mitra</option>
+                                    </select>
+                                    @error('role')
+                                        <div class="text-danger">{{ $message }}</div>
+                                    @enderror
+                                </div>
+
                             </div>
 
                             <div class="col-lg-6 col-sm-12">
