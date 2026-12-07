@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Laravel\Socialite\Facades\Socialite;
 
 class AuthController extends Controller
 {
@@ -46,4 +47,31 @@ class AuthController extends Controller
 
         return redirect()->route('login');
     }
+
+    public function redirectToGoogle()
+{
+    return Socialite::driver('google')->redirect();
+}
+
+
+public function handleGoogleCallback()
+{
+    $googleUser = Socialite::driver('google')
+        ->SetHttpClient(new Client(['verify'=>false]))
+        ->stateless()
+        ->user();
+    $email_user = $googleUser->email;
+    //dd($email_user);
+
+    $user = User::where('email',$email_user)->first();
+
+    if($user){
+        Auth::login($user);
+        session(['last_login' => now()]);
+        return redirect()->intended(route('dashboard.index'));
+    }
+    return redirect()->route('auth.login')
+            ->withErrors('Email'.$email_user.'tidak dikenali');
+    /** Kode untuk autentikasi dan redirect */
+}
 }
